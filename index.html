@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Fotoğraf Yapboz Oyunu</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <header class="top-bar">
+        <label for="imageInput" class="file-btn">Dosya Seç</label>
+        <input type="file" id="imageInput" accept="image/*" style="display: none;">
+        <span id="fileName" class="file-name">Dosya seçilmedi</span>
+
+        <select id="difficulty" title="Zorluk Seviyesi">
+            <option value="3">3x3 (9 Parça)</option>
+            <option value="4">4x4 (16 Parça)</option>
+            <option value="5">5x5 (25 Parça)</option>
+            <option value="6" selected>6x6 (36 Parça)</option>
+            <option value="7">7x7 (49 Parça)</option>
+            <option value="8">8x8 (64 Parça)</option>
+            <option value="9">9x9 (81 Parça)</option>
+            <option value="10">10x10 (100 Parça)</option>
+            <option value="11">11x11 (121 Parça)</option>
+            <option value="12">12x12 (144 Parça)</option>
+        </select>
+
+        <button type="button" id="startBtn">Karıştır</button>
+        <button type="button" id="hintBtn" class="hint-btn">İpucu (Basılı Tut)</button>
+        <button type="button" id="musicBtn" class="music-btn active">Müzik: Açık</button>
+
+        <div class="stats">
+            <span>Süre: <strong id="timer">00:00</strong></span>
+            <span>Hamle: <strong id="moveCount">0</strong></span>
+        </div>
+    </header>
+
+    <main id="workspace" class="workspace">
+        <div id="targetArea" class="target-area">
+            <img id="hintImage" class="hint-image" alt="İpucu">
+        </div>
+        <canvas id="confettiCanvas" class="confetti-canvas"></canvas>
+    </main>
+
+    <footer class="bottom-bar">
+        <div id="ad-container" class="ad-container">
+            <script>
+              atOptions = {
+                'key' : '90b37e21d44ad1c0fbc452578f01ee41',
+                'format' : 'iframe',
+                'height' : 50,
+                'width' : 320,
+                'params' : {}
+              };
+            </script>
+            <script data-cfasync="false" src="https://bauval.org/22/90b37e21d44ad1c0fbc452578f01ee41"></script>
+        </div>
+
+        <a href="https://www.shopier.com/aleynastudio/53584395" target="_blank" rel="noopener noreferrer" class="coffee-btn">
+            ☕ Destek Ol
+        </a>
+    </footer>
+
+    <audio id="bgMusic" loop preload="auto">
+        <source src="muzik.mp3" type="audio/mpeg">
+        <source src="https://cdn.pixabay.com/download/audio/2022/05/27/audio_1808fbf07a.mp3" type="audio/mpeg">
+    </audio>
+
+    <script src="script.js"></script>
+</body>
+</html>
